@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINZO – Wealth Manager | Modern Personal Finance</title>
+  <meta name="description" content="FINZO – Premium Personal Wealth Manager and Financial Tracker. Track income, expenses, budgets, savings, investments, bills, and calculate SIP & EMI.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js for Financial Data Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Tailwind CSS CDN & Custom Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070c16',
+              900: '#0c1626',
+              800: '#14233c',
+              700: '#1e3456',
+              600: '#2b4772'
+            },
+            teal: {
+              400: '#00d2c6',
+              300: '#33dfd7',
+              500: '#00b8ad',
+              600: '#009e94'
+            },
+            amber: {
+              400: '#00d2c6',
+              300: '#33dfd7',
+              500: '#00b8ad',
+              600: '#009e94'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-dark text-slate-100 font-sans antialiased min-h-screen selection:bg-teal-400 selection:text-black">
+  
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- AUTH SCREEN (Login / Sign Up) -->
+    <div id="auth-screen" class="hidden min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-navy-950 p-4 sm:p-6">
+      <div class="glow-sphere sphere-1"></div>
+      <div class="glow-sphere sphere-2"></div>
+      
+      <div class="w-full max-w-md bg-navy-900/90 backdrop-blur-xl border border-navy-700/80 rounded-3xl p-8 shadow-2xl relative z-10">
+        <!-- Brand Logo -->
+        <div class="flex flex-col items-center justify-center mb-8">
+          <div class="w-16 h-16 rounded-2xl bg-navy-950 border border-teal-400/30 flex items-center justify-center p-2 shadow-xl shadow-teal-400/10 mb-3">
+            <img src="images/logo.svg" alt="FINZO Logo" class="w-full h-full object-contain">
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-white flex items-center gap-2">
+            FINZO
+          </h1>
+          <span class="text-xs font-bold tracking-widest text-teal-400 uppercase mt-0.5">WEALTH MANAGER</span>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="login-form-container">
+          <div class="text-center mb-6">
+            <h2 class="text-xl font-bold text-white">Welcome back</h2>
+            <p class="text-xs text-slate-400 mt-1">Manage your wealth & financial goals seamlessly</p>
+          </div>
+
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Email Address</label>
+              <div class="relative">
+                <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                <input type="email" id="login-email" required placeholder="name@example.com" class="w-full pl-10 pr-4 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                <input type="password" id="login-password" required placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all">
+                <button type="button" id="toggle-login-pass" class="absolute right-3 top-3 text-slate-400 hover:text-white">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs pt-1">
+              <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                <input type="checkbox" checked class="rounded border-navy-700 bg-navy-950 text-teal-400 focus:ring-teal-400/20">
+                <span>Remember me</span>
+              </label>
+              <a href="#" id="forgot-password-link" class="text-teal-400 hover:underline font-medium">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="w-full py-3 px-4 bg-teal-400 hover:bg-teal-300 text-navy-950 font-extrabold text-sm rounded-xl shadow-lg shadow-teal-400/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 mt-2">
+              <span>Login to Dashboard</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Prominent Create Account Button -->
+            <button type="button" id="create-account-btn" class="w-full py-2.5 px-4 bg-navy-950/80 hover:bg-navy-800 border border-teal-400/40 text-teal-300 font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all shadow-md">
+              <i data-lucide="user-plus" class="w-4 h-4 text-teal-400"></i>
+              <span>Create New Account</span>
+            </button>
+
+            <!-- Quick Demo Auto-fill -->
+            <button type="button" id="fill-demo-btn" class="w-full py-2 px-3 bg-navy-800/80 hover:bg-navy-800 text-slate-300 text-xs font-semibold rounded-lg border border-navy-700 transition-all flex items-center justify-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-teal-400"></i>
+              <span>One-Click Demo Sign In (Asha Sharma)</span>
+            </button>
+
+            <div class="relative flex items-center justify-center my-4">
+              <div class="border-t border-navy-700 w-full"></div>
+              <span class="bg-navy-900 px-3 text-[11px] font-medium text-slate-400 uppercase">Or continue with</span>
+              <div class="border-t border-navy-700 w-full"></div>
+            </div>
+
+            <button type="button" id="google-login-btn" class="w-full py-2.5 px-4 bg-navy-950 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-semibold rounded-xl flex items-center justify-center gap-2.5 transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+              <span>Sign in with Google</span>
+            </button>
+          </form>
+
+          <p class="text-xs text-center text-slate-400 mt-6">
+            Don't have an account? 
+            <button id="show-signup-btn" class="text-teal-400 font-bold hover:underline">Sign Up</button>
+          </p>
+        </div>
+
+        <!-- SIGN UP FORM -->
+        <div id="signup-form-container" class="hidden">
+          <div class="text-center mb-6">
+            <h2 class="text-xl font-bold text-white">Create an Account</h2>
+            <p class="text-xs text-slate-400 mt-1">Start your journey to financial freedom</p>
+          </div>
+
+          <form id="signup-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Full Name</label>
+              <div class="relative">
+                <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                <input type="text" id="signup-name" required placeholder="John Doe" class="w-full pl-10 pr-4 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Email Address</label>
+              <div class="relative">
+                <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                <input type="email" id="signup-email" required placeholder="name@example.com" class="w-full pl-10 pr-4 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                <input type="password" id="signup-password" required placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all">
+                <button type="button" id="toggle-signup-pass" class="absolute right-3 top-3 text-slate-400 hover:text-white">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="w-full bg-navy-950 rounded-full h-1 mt-2 overflow-hidden">
+                <div id="signup-pass-meter" class="h-1 transition-all rounded-full bg-slate-700 w-0"></div>
+              </div>
+              <p id="signup-pass-text" class="text-[10px] font-semibold text-slate-500 mt-1"></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Confirm Password</label>
+              <div class="relative">
+                <i data-lucide="shield-check" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                <input type="password" id="signup-confirm-password" required placeholder="••••••••" class="w-full pl-10 pr-4 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 px-4 bg-teal-400 hover:bg-teal-300 text-navy-950 font-extrabold text-sm rounded-xl shadow-lg shadow-teal-400/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 mt-2">
+              <span>Create Account</span>
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <p class="text-xs text-center text-slate-400 mt-6">
+            Already have an account? 
+            <button id="show-login-btn" class="text-teal-400 font-bold hover:underline">Log In</button>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN DASHBOARD LAYOUT (Post Login) -->
+    <div id="main-layout" class="flex min-h-screen w-full relative bg-navy-950">
+      
+      <!-- LEFT SIDEBAR -->
+      <aside id="sidebar" class="w-64 bg-navy-900 border-r border-navy-800 flex flex-col justify-between transition-all duration-300 z-30 fixed lg:static inset-y-0 left-0 -translate-x-full lg:translate-x-0">
+        <div>
+          <!-- Brand Header -->
+          <div class="p-6 flex items-center justify-between border-b border-navy-800/80">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-navy-950 border border-teal-400/30 flex items-center justify-center p-1.5 shadow-md">
+                <img src="images/logo.svg" alt="FINZO Logo" class="w-full h-full object-contain">
+              </div>
+              <div class="brand-text">
+                <h1 class="font-extrabold text-lg text-white leading-none tracking-tight">FINZO</h1>
+                <span class="text-[10px] font-bold tracking-widest text-teal-400 uppercase">WEALTH MANAGER</span>
+              </div>
+            </div>
+            <!-- Mobile Close Button -->
+            <button id="close-sidebar-mobile" class="lg:hidden text-slate-400 hover:text-white">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Navigation Links -->
+          <nav class="p-4 space-y-1">
+            <a href="#dashboard" data-page="dashboard" class="nav-item active flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+              <span>Dashboard</span>
+            </a>
+            <a href="#transactions" data-page="transactions" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+              <span>Transactions</span>
+            </a>
+            <a href="#budget" data-page="budget" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i data-lucide="pie-chart" class="w-4 h-4"></i>
+              <span>Budget</span>
+            </a>
+            <a href="#savings" data-page="savings" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+              <span>Savings</span>
+            </a>
+            <a href="#investments" data-page="investments" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i data-lucide="trending-up" class="w-4 h-4"></i>
+              <span>Investments</span>
+            </a>
+            <a href="#bills" data-page="bills" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i data-lucide="receipt" class="w-4 h-4"></i>
+              <span>Bills</span>
+              <span id="upcoming-bills-badge" class="ml-auto bg-amber-400/20 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-400/30">2</span>
+            </a>
+            <a href="#reports" data-page="reports" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+              <span>Reports</span>
+            </a>
+            <a href="#calculator" data-page="calculator" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              <span>Calculator</span>
+            </a>
+            <a href="#profile" data-page="profile" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i data-lucide="user" class="w-4 h-4"></i>
+              <span>Profile</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Sidebar Footer Controls -->
+        <div class="p-4 border-t border-navy-800/80 space-y-2">
+          <button id="open-support-btn" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-navy-800/60 transition-all">
+            <i data-lucide="help-circle" class="w-4 h-4"></i>
+            <span>Support & Help</span>
+          </button>
+          
+          <button id="theme-toggle-sidebar" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-navy-800/60 transition-all">
+            <div class="flex items-center gap-3">
+              <i data-lucide="sun-moon" class="w-4 h-4"></i>
+              <span>Appearance</span>
+            </div>
+            <span id="theme-badge" class="text-[10px] bg-navy-800 text-amber-400 font-bold px-2 py-0.5 rounded-md">Dark</span>
+          </button>
+
+          <button id="logout-btn" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-all mt-2">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT WRAPPER -->
+      <div class="flex-1 flex flex-col min-w-0 overflow-x-hidden">
+        
+        <!-- TOP NAVIGATION BAR -->
+        <header class="h-16 bg-navy-900/90 backdrop-blur-md border-b border-navy-800/80 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
+          <div class="flex items-center gap-3 flex-1 max-w-md">
+            <button id="toggle-sidebar" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-navy-800 transition-all">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Global Search Input -->
+            <div class="relative w-full">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+              <input type="text" id="global-search" placeholder="Search transactions, bills, goals..." class="w-full pl-9 pr-4 py-1.5 bg-navy-950/80 border border-navy-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-all">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 ml-4">
+            <!-- Theme Toggle Top -->
+            <button id="theme-toggle-top" title="Toggle Theme" class="p-2 text-slate-400 hover:text-amber-400 rounded-xl hover:bg-navy-800 transition-all">
+              <i data-lucide="sun" class="w-5 h-5 hidden light-icon"></i>
+              <i data-lucide="moon" class="w-5 h-5 dark-icon"></i>
+            </button>
+
+            <!-- Notifications Dropdown Trigger -->
+            <div class="relative">
+              <button id="notifications-btn" class="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-navy-800 transition-all relative">
+                <i data-lucide="bell" class="w-5 h-5"></i>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-400 rounded-full animate-ping"></span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-400 rounded-full"></span>
+              </button>
+
+              <!-- Notifications Menu -->
+              <div id="notifications-menu" class="hidden absolute right-0 mt-2 w-80 bg-navy-900 border border-navy-700/80 rounded-2xl p-4 shadow-2xl z-50">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b border-navy-800">
+                  <h4 class="text-xs font-bold text-white uppercase tracking-wider">Notifications</h4>
+                  <span class="text-[10px] bg-amber-400/20 text-amber-300 font-semibold px-2 py-0.5 rounded-full">3 New</span>
+                </div>
+                <div class="space-y-2.5 max-h-64 overflow-y-auto text-xs">
+                  <div class="p-2.5 rounded-xl bg-navy-950/60 border border-navy-800 flex gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                      <i data-lucide="arrow-down-left" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div>
+                      <p class="font-semibold text-white">Salary Credited</p>
+                      <p class="text-[11px] text-slate-400">₹85,000 added to your account</p>
+                      <span class="text-[9px] text-slate-500 mt-1 block">Today, 09:00 AM</span>
+                    </div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-navy-950/60 border border-navy-800 flex gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+                      <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div>
+                      <p class="font-semibold text-white">Bill Due Reminder</p>
+                      <p class="text-[11px] text-slate-400">Electricity bill ₹2,500 due in 3 days</p>
+                      <span class="text-[9px] text-slate-500 mt-1 block">Yesterday</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Avatar -->
+            <a href="#profile" data-page="profile" class="flex items-center gap-2.5 p-1 rounded-full hover:bg-navy-800 transition-all border border-navy-700/50">
+              <div id="top-user-avatar" class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 text-navy-950 font-bold flex items-center justify-center text-xs shadow-md">
+                AS
+              </div>
+              <span id="top-user-name" class="text-xs font-semibold text-slate-200 hidden sm:inline mr-1">Asha Sharma</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT CONTAINER -->
+        <main id="main-content" class="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto space-y-6">
+          <!-- Dynamic pages injected here via js/app.js -->
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL MODALS CONTAINER -->
+  <div id="modal-container"></div>
+
+  <!-- SUPPORT MODAL -->
+  <div id="support-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-navy-900 border border-navy-700 rounded-3xl p-6 shadow-2xl relative">
+      <button id="close-support-modal" class="absolute right-5 top-5 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-teal-400/10 text-teal-400 border border-teal-400/30 flex items-center justify-center">
+          <i data-lucide="life-buoy" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white">FINZO Wealth Support</h3>
+          <p class="text-xs text-slate-400">We are here to assist with your wealth management</p>
+        </div>
+      </div>
+      <div class="space-y-4 text-xs text-slate-300 my-4">
+        <div class="p-3 bg-navy-950 rounded-xl border border-navy-800 flex items-center justify-between">
+          <span>📧 Email Support</span>
+          <span class="font-semibold text-teal-400">support@finzo.com</span>
+        </div>
+        <div class="p-3 bg-navy-950 rounded-xl border border-navy-800 flex items-center justify-between">
+          <span>📞 Toll-Free Helpline</span>
+          <span class="font-semibold text-teal-400">1800-FINZO-HELP</span>
+        </div>
+        <div class="p-3 bg-navy-950 rounded-xl border border-navy-800 flex items-center justify-between">
+          <span>⚡ Priority Chat Support</span>
+          <span class="font-semibold text-emerald-400">24x7 Available</span>
+        </div>
+      </div>
+      <button onclick="document.getElementById('support-modal').classList.add('hidden')" class="w-full py-2.5 bg-teal-400 hover:bg-teal-300 text-navy-950 font-extrabold text-xs rounded-xl shadow-lg shadow-teal-400/20 transition-all">Close Support Window</button>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div id="forgot-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md modal-backdrop">
+    <div class="w-full max-w-md bg-navy-900 border border-navy-700 rounded-3xl p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-navy-800">
+        <div class="flex items-center gap-2.5 text-white">
+          <i data-lucide="key-round" class="w-5 h-5"></i>
+          <h3 class="font-bold text-sm">Reset Account Password</h3>
+        </div>
+        <button id="close-forgot-modal" class="text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="forgot-form" class="space-y-4 mt-4">
+        <p class="text-xs text-zinc-400">Enter your registered email and choose a new password to recover access.</p>
+        
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">Registered Email</label>
+          <div class="relative">
+            <i data-lucide="mail" class="w-4 h-4 text-zinc-400 absolute left-3 top-3"></i>
+            <input type="email" id="forgot-email" required placeholder="name@example.com" class="w-full pl-9 pr-3 py-2 bg-navy-950 border border-navy-700 rounded-xl text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1">New Password</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-zinc-400 absolute left-3 top-3"></i>
+            <input type="password" id="forgot-new-password" required placeholder="At least 6 characters" class="w-full pl-9 pr-3 py-2 bg-navy-950 border border-navy-700 rounded-xl text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-white hover:bg-zinc-200 text-black font-extrabold text-xs rounded-xl shadow-lg shadow-white/10 transition-all flex items-center justify-center gap-2">
+          <span>Reset Password & Save</span>
+          <i data-lucide="check-circle" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6-DIGIT EMAIL OTP VERIFICATION MODAL -->
+  <div id="otp-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md modal-backdrop">
+    <div class="w-full max-w-md bg-navy-900 border border-navy-700 rounded-3xl p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-navy-800">
+        <div class="flex items-center gap-2.5 text-white">
+          <i data-lucide="shield-check" class="w-5 h-5 text-teal-400"></i>
+          <h3 class="font-bold text-sm">Enter Confirmation Code</h3>
+        </div>
+        <button id="close-otp-modal" class="text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="otp-form" class="space-y-4 mt-4">
+        <p class="text-xs text-slate-300">We sent a 6-digit confirmation code to <span id="otp-email-label" class="font-semibold text-teal-400">your email</span>. Enter it below to activate your account.</p>
+        
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">6-Digit Code</label>
+          <div class="relative">
+            <i data-lucide="key" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+            <input type="text" id="otp-input" required maxlength="6" placeholder="123456" class="w-full pl-10 pr-4 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-center tracking-[0.4em] font-mono text-lg text-teal-300 placeholder-slate-600 focus:outline-none focus:border-teal-400">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-teal-400 hover:bg-teal-300 text-navy-950 font-extrabold text-xs rounded-xl shadow-lg shadow-teal-400/20 transition-all flex items-center justify-center gap-2">
+          <span>Verify & Complete Sign Up</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Supabase JS Client SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/transactions.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/savings.js"></script>
+  <script src="js/investments.js"></script>
+  <script src="js/bills.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/calculators.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* FINZO - Deep Navy & Vibrant Teal Brand System (Derived from Official Logo) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-navy-950: #070c16;
+  --bg-navy-900: #0c1626;
+  --bg-navy-800: #14233c;
+  --bg-navy-700: #1e3456;
+  --accent-teal: #00d2c6;
+  --accent-teal-hover: #00b8ad;
+  --accent-amber: #00d2c6;
+  --accent-amber-hover: #00b8ad;
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --border-color: rgba(0, 210, 198, 0.15);
+  --card-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.6);
+  --glass-bg: rgba(12, 22, 38, 0.85);
+}
+
+[data-theme="light"] {
+  --bg-navy-950: #f0f6f6;
+  --bg-navy-900: #ffffff;
+  --bg-navy-800: #e2ecec;
+  --bg-navy-700: #cbdada;
+  --text-primary: #09182e;
+  --text-secondary: #475569;
+  --border-color: rgba(0, 168, 150, 0.15);
+  --card-shadow: 0 12px 30px -10px rgba(0, 168, 150, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.92);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  background-color: var(--bg-navy-950);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  border-radius: 1.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-card:hover {
+  box-shadow: 0 15px 35px -10px rgba(0, 210, 198, 0.15);
+  border-color: rgba(0, 210, 198, 0.3);
+}
+
+/* Glow Spheres for Auth Background matching Logo Colors */
+.glow-sphere {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  opacity: 0.28;
+}
+.sphere-1 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #00d2c6 0%, rgba(0,210,198,0) 70%);
+  top: -120px;
+  right: -120px;
+}
+.sphere-2 {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #0e2443 0%, rgba(14,36,67,0) 70%);
+  bottom: -160px;
+  left: -160px;
+}
+
+/* Navigation items */
+.nav-item {
+  color: var(--text-secondary);
+}
+.nav-item:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-navy-800);
+}
+.nav-item.active {
+  color: #070c16;
+  background-color: #00d2c6;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(0, 210, 198, 0.3);
+}
+
+/* Custom Teal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-navy-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-navy-700);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00d2c6;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.progress-fill {
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Table styling */
+.finzo-table th {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.finzo-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.85rem;
+}
+.finzo-table tr:hover td {
+  background-color: rgba(0, 210, 198, 0.04);
+}
+
+.modal-backdrop {
+  animation: fadeIn 0.2s ease-out;
+}
